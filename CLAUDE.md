@@ -7,7 +7,7 @@ Single-page static site for Yudong Jin. Plain HTML + CSS + vanilla JS, no framew
 ```
 index.html          # Static content, semantic markup, tiny theme bootstrap
 styles.css          # Fonts, themes, shared components and responsive layout
-script.js           # Theme preference and GitHub star counts (deferred)
+script.js           # Theme preference, scrollable archive fades/videos, and GitHub star counts (deferred)
 _headers            # Cloudflare Pages caching and security headers
 assets/
   fonts/                                # Local WOFF2 fonts and SIL OFL licenses
@@ -32,7 +32,8 @@ assets/
 
 **Colors** — OKLCH perceptually uniform color tokens, defined on `:root` and `[data-theme="dark"]`:
 
-- `--bg`, `--text-primary`, `--text-secondary`, `--text-muted` — neutrals
+- `--bg`, `--bg-fade-strong`, `--bg-fade-soft`, `--bg-fade-clear` — page background and eased scroll-fade edge stops
+- `--text-primary`, `--text-secondary`, `--text-muted` — neutrals
 - `--accent` — blue links and button text/borders
 - `--accent-bg`, `--accent-border` — theme-toggle hover fill and border; the border token also separates Code from its star count
 - `--button-hover-bg` — filled button hover color, matching Apple homepage secondary buttons
@@ -45,9 +46,9 @@ assets/
 
 **Chinese name** — 靳宇栋 uses `LXGW WenKai TC` (locally hosted, 400 only; subset contains exactly 靳宇栋).
 
-**Spacing** — `--max-width: 760px`, fluid padding with `clamp()`. Sections are separated by `--section-gap`; About adds a little extra below itself and the footer a little above.
+**Spacing** — `--max-width: 760px`, fluid padding with `clamp()`. Sections are separated by `--section-gap`; About adds a little extra below itself and the footer a little above. At `<= 560px` the stacked publication/book cards tighten the thumbnail-to-text gap (`0.875rem`) and widen the gap between cards (`2.25rem`) so each card's text reads as belonging to its own thumbnail.
 
-**Links and focus** — Body links are accent blue and underline on hover. Author and award-detail links inherit the text color and turn accent on hover; award-detail links also carry a hairline underline. `a:focus-visible` and `button:focus-visible` share one 2px accent outline (keyboard only); components only adjust its offset.
+**Links and focus** — Body links are accent blue and underline on hover. Author and award-detail links inherit the text color and turn accent on hover; award-detail links also carry a hairline underline. `a:focus-visible`, `button:focus-visible`, and `.pub-scroll:focus-visible` share one 2px accent outline (keyboard only); components only adjust its offset.
 
 **Interaction timing** — All button, star segment, theme-toggle, contact-link, and author-link hover transitions share `--interaction-duration: 0.04s` with `ease-out` in both directions. Theme changes remain instantaneous, and reduced-motion preferences still override transitions.
 
@@ -75,7 +76,7 @@ All fonts are served from `assets/fonts/` using `@font-face` rules in `styles.cs
 - A small inline bootstrap before the stylesheet resolves the initial theme. Only `light`/`dark` preferences are valid; missing, invalid or inaccessible storage falls back to the system preference.
 - Deferred `script.js` initializes theme behavior and star counts inside a private scope. Theme icons are static SVGs in HTML; CSS chooses the visible icon and JS updates `aria-pressed` and the avatar.
 - Follow system theme changes until the user explicitly toggles. A manual choice remains effective for the session even if storage writes fail.
-- Dark theme images dimmed with `filter: brightness(0.82)` on `.pub__thumb`, `.book__thumb`, `.pub-compact__thumb`, `.exp-card__icon`
+- Dark theme images dimmed with `filter: brightness(0.82)` on `.pub__thumb`, `.book__thumb`, `.pub-compact__thumb`, `.exp-item__icon`
 - `color-scheme` follows `data-theme`, so native scrollbars and controls match the page.
 
 ## Sections & Classes
@@ -84,20 +85,30 @@ All fonts are served from `assets/fonts/` using `@font-face` rules in `styles.cs
 | --------------------- | ------------------------------------------------------------------------------------------------------ |
 | About                 | `.about`, `.about__photo`, `.about__bio`                                                               |
 | Selected Publications | `.pub`, `.pub__thumb` (video, 240px, 16:9), `.badge`, `.badge__accent`, `.pub__authors`, `.pub__title` |
-| All Publications      | `.pub-compact-list`, `.pub-compact`, `.pub-compact__thumb` (video, 136px, 16:9), `.pub-compact__title`, `.pub-compact__authors`, `.pub-compact__venue`, `.pub-compact__links` |
+| All Publications      | `.pub-scroll-wrap` (`.has-fade-top`, `.has-fade-bottom`), `.pub-scroll`, `.pub-compact-list`, `.pub-compact`, `.pub-compact__thumb` (video, 160px, 16:9), `.pub-compact__title`, `.pub-compact__authors`, `.pub-compact__meta` (`.pub-compact__venue` + `.pub-compact__links`) |
 | Open-Source           | `.book`, `.book__thumb` (img, 240px, 16:9), `.badge`, `.book__title`, `.book__desc`                    |
-| Experience            | `.exp-grid` (2-col), `.exp-card`, `.exp-card__icon` (44×44px), `.exp-card__role/mentor/period`         |
+| Experience            | `.exp-list`, `.exp-item` (full-width row), `.exp-item__icon` (44×44px), `.exp-item__role/mentor/period` |
 | Awards                | `.award`, `.award__left`, `.award__name`, `.award__desc`, `.award__year`                               |
 | Footer                | `.site-footer` (flex, copyright left / source code right)                                              |
 
-## All Publications Rows
+## All Publications
 
-The archive stays compact and scannable while matching the site's body type scale:
+All Publications is a standard section using the same `.section-title` heading as `Selected Publications` and `Open-Source`, placed inside a fixed-height scrollable container (~4–5 rows visible) with Apple-style soft top/bottom edge fades.
 
-- Each `.pub-compact` row has a 136px (`8.5rem`) 16:9 thumbnail (`76.5px` tall) flush with the left edge beside four stacked blocks: title (`h3`, `16px` `--text-base`), full author list (`14px` `--text-sm`, up to 2 lines on desktop, with `white-space: nowrap` on author links/strong so names never split mid-name), venue with year (`14px` `--text-sm`, muted), and left-aligned plain text links (`14px` `--text-sm`, `--accent`, no pills or star badges).
-- Rows are listed chronologically (newest first) in a single flat `<ol class="pub-compact-list">`, separated by whitespace only (no year column or horizontal dividers).
+**Scroll region**
+
+- `.pub-scroll-wrap` wraps `.pub-scroll` (`max-height: 36rem` on desktop, `min(68svh, 34rem)` on mobile) and renders eased gradient edge fades (`::before` at top, `::after` at bottom) using `--bg` and `--bg-fade-*` tokens with `pointer-events: none`.
+- `script.js` toggles `.has-fade-top` and `.has-fade-bottom` based on scroll position (`has-fade-bottom` is present in initial HTML so there is no flash before JS runs): the top edge is crisp at `scrollTop === 0`, both edges fade mid-scroll, and the bottom edge clears when scrolled to the end.
+- Negative horizontal bleed keeps thumbnail outlines and keyboard focus rings unclipped by `overflow-y: auto` while leaving a subtle thin scrollbar channel on the right.
+- Archive videos have `preload="none"` and **no `autoplay` attribute**; `IntersectionObserver` rooted on `.pub-scroll` plays visible videos (with a `120px` prefetch margin) and pauses off-screen ones to keep initial load and scrolling light.
+
+**Rows**
+
+- One flat `<ol class="pub-compact-list">`, newest first, separated by `1.5rem` of whitespace only (no year column or dividers; the year stays in the venue string).
+- Each `.pub-compact` row has a `160px` (`10rem`) 16:9 thumbnail flush with the left edge beside three blocks: title (`h3`, `16px`, `text-wrap: balance`), full author list (`14px`, up to 2 lines on desktop), and one `.pub-compact__meta` line holding the muted venue followed by plain accent text links (`14px`, no pills or star badges). The row is 90–111px tall on desktop, matching the 90px thumbnail. The body is lifted `0.25rem` so the title's cap height meets the thumbnail's top edge, as in the cards above.
+- Author links, `strong`, and unlinked names (wrapped in a bare `<span>`) are `white-space: nowrap`, in both the cards and the rows, so no name splits across lines.
 - Normal papers (up to ~11 authors) display their full author list inline. Extra-long author lists (such as the 29-author LingBot-VA 2.0) omit middle co-authors with `…` around `Yudong Jin` to fit cleanly in 2 lines on desktop.
-- At `<= 560px` thumbnails shrink to 88px (`5.5rem`), keeping full author visibility without horizontal overflow.
+- At `<= 560px` the row becomes a two-column grid (`.pub-compact__body` is `display: contents`): a `104px` thumbnail pairs with the title, and the authors and meta line span the full width below. This keeps the thumbnail in proportion to the text beside it instead of leaving it beside a tall narrow column. At `<= 360px` the thumbnail column is `88px`.
 
 ## Badges
 
@@ -128,7 +139,7 @@ Each repository link is one `.pill.badge-link` button containing `Code`, a short
 
 - Edit content directly in `index.html`. Publication and book titles are `h3` headings under section `h2` headings; the page's sections are inside `main`, with the site footer outside it.
 - Shared CSS selectors cover publication/book layouts and thumbnails; keep content-specific differences in their own rules. The Chinese name uses `.about__name-cn`, with no inline presentation styles.
-- Below-fold book and experience images have explicit dimensions and native lazy loading. Publication videos keep autoplay/loop behavior and use `preload="metadata"`; no media assets are re-encoded as part of code maintenance.
+- Below-fold book and experience images have explicit dimensions and native lazy loading. Selected Publications videos keep autoplay/loop behavior and use `preload="metadata"`; All Publications videos loop but are started by `script.js` (see All Publications). No media assets are re-encoded as part of code maintenance.
 - `_headers` allows caching but requires revalidation for every file. Media filenames are reused during updates, so do not restore year-long immutable caching for all of `/assets/`. CSS and JS are plain files without a build or filename-versioning pipeline and must also revalidate.
 - Cloudflare Pages applies `_headers`; Python's local static server does not. Font hashes are retained for provenance, but use the same revalidation policy.
 - No framework, bundler, runtime content templates, package installation, or build step is needed. Existing tool metadata such as `skills-lock.json` is unrelated to page loading.
@@ -136,11 +147,12 @@ Each repository link is one `.pill.badge-link` button containing `Code`, a short
 ## Maintenance Checklist
 
 - Add publications by copying an existing `<article class="pub">`, updating title/authors/links, using a local `assets/pub_<name>.mp4`, and setting `data-repo="owner/repo"` on the star badge when a GitHub repo exists.
-- Every paper also gets a `<li class="pub-compact">` row in All Publications (newest first), with the same preview video and full author list (abbreviate middle co-authors with `…` only for extra-long author lists so they fit cleanly in two lines on desktop).
+- Every paper also gets a `<li class="pub-compact">` row in All Publications (newest first), with the same preview video (`loop muted playsinline preload="none"`, no `autoplay`) and full author list (abbreviate middle co-authors with `…` only for extra-long author lists so they fit cleanly in two lines on desktop).
+- Wrap author names that have no link in a bare `<span>` so they cannot split across lines.
 - Add open-source items by copying an existing `<article class="book">`, using a local `assets/book_<name>.jpg`, and setting the star badge `data-repo`.
 - Keep all external links that open new tabs on `target="_blank" rel="noopener noreferrer"`.
 - Use only loaded font weights: 400 or 700 for Lato; 400 for `LXGW WenKai TC`.
-- Preview with `python3 -m http.server 4173 --bind 127.0.0.1`. Check desktop/mobile layout, light/dark switching, keyboard focus, local fonts and media.
+- Preview with `python3 -m http.server 4173 --bind 127.0.0.1`. Check desktop/mobile layout, light/dark switching, keyboard focus, local fonts and media. For All Publications, check the top/middle/bottom fade transitions while scrolling inside `.pub-scroll`, confirm videos play as they scroll into view, and verify no horizontal overflow or clipped focus rings.
 - Check star counts with fresh/stale/corrupt cache data, API failure and timeout; Code must remain usable. Check theme behavior with blocked storage, an invalid saved theme and system-theme changes.
 - Run `node --check script.js` and `git diff --check`. Keep temporary browser-check scripts/screenshots outside the repository; no test-tool dependency is required to serve the site.
 

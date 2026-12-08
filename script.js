@@ -107,6 +107,40 @@
     }
   }
 
+  function initPubScroll() {
+    document.querySelectorAll('.pub-scroll-wrap').forEach((wrap) => {
+      const scroller = wrap.querySelector('.pub-scroll');
+      if (!scroller) return;
+
+      function updateFades() {
+        const maxScroll = scroller.scrollHeight - scroller.clientHeight;
+        wrap.classList.toggle('has-fade-top', scroller.scrollTop > 2);
+        wrap.classList.toggle('has-fade-bottom', maxScroll - scroller.scrollTop > 2);
+      }
+
+      updateFades();
+      scroller.addEventListener('scroll', updateFades, { passive: true });
+      window.addEventListener('resize', updateFades, { passive: true });
+
+      const videos = scroller.querySelectorAll('video');
+      if (typeof IntersectionObserver === 'function') {
+        const observer = new IntersectionObserver((entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.play().catch(() => {});
+            } else {
+              entry.target.pause();
+            }
+          });
+        }, { root: scroller, rootMargin: '120px 0px' });
+        videos.forEach((video) => observer.observe(video));
+      } else {
+        videos.forEach((video) => video.play().catch(() => {}));
+      }
+    });
+  }
+
   initTheme();
+  initPubScroll();
   document.querySelectorAll('.gh-badge[data-repo]').forEach(loadGithubStars);
 })();
