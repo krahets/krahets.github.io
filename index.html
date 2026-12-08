@@ -73,10 +73,17 @@
         </div>
       </section>
 
-      <!-- ── Selected Publications ───────────────────────────── -->
-      <section aria-labelledby="selected-pub-title">
-        <h2 class="section-title" id="selected-pub-title">Selected Publications</h2>
-        <div class="pub-list">
+      <!-- ── Publications ────────────────────────────────────── -->
+      <section aria-labelledby="pub-title">
+        <div class="section-header">
+          <h2 class="section-title" id="pub-title">Publications</h2>
+          <div class="pub-tabs" role="tablist" aria-label="Filter publications">
+            <button class="pub-tab" id="tab-selected" type="button" role="tab" aria-selected="true" aria-controls="panel-selected">Selected</button>
+            <button class="pub-tab" id="tab-all" type="button" role="tab" aria-selected="false" aria-controls="panel-all" tabindex="-1">All</button>
+          </div>
+        </div>
+
+        <div class="pub-list" id="panel-selected" role="tabpanel" aria-labelledby="tab-selected">
 
           <article class="pub">
             <video class="pub__thumb" aria-label="4DAnyone video preview" autoplay loop muted playsinline preload="metadata">
@@ -220,301 +227,293 @@
           </article>
 
         </div>
-      </section>
 
-      <!-- ── All Publications ────────────────────────────────── -->
-      <section aria-labelledby="all-pub-title">
-        <h2 class="section-title" id="all-pub-title">All Publications</h2>
-        <div class="pub-scroll-wrap has-fade-bottom">
-          <div class="pub-scroll" tabindex="0" aria-label="All publications list">
-            <ol class="pub-compact-list">
+        <ol class="pub-compact-list" id="panel-all" role="tabpanel" aria-labelledby="tab-all" hidden>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="4DAnyone video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_4danyone.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">4DAnyone: Create Anyone in 4D from a Casual Monocular Video</h3>
-                  <p class="pub-compact__authors">
-                    <strong>Yudong Jin<sup class="pub__author-mark" aria-label="equal contribution">*</sup></strong>,
-                    <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
-                    <a href="https://zqh0253.github.io/" target="_blank" rel="noopener noreferrer">Qihang Zhang</a>,
-                    <a href="https://zehongs.github.io/" target="_blank" rel="noopener noreferrer">Zehong Shen</a>,
-                    <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
-                    <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
-                    <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
-                    <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>,
-                    <a href="https://justimyhxu.github.io/" target="_blank" rel="noopener noreferrer">Yinghao Xu<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">SIGGRAPH Asia 2026</span>
-                    <span class="pub-compact__links">
-                      <a href="https://4danyone.github.io/" target="_blank" rel="noopener noreferrer">Project</a>
-                      <a href="https://arxiv.org/abs/2608.20335" target="_blank" rel="noopener noreferrer">Paper</a>
-                      <a href="https://github.com/ant-research/4DAnyone" target="_blank" rel="noopener noreferrer">Code</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="4DAnyone video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_4danyone.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">4DAnyone: Create Anyone in 4D from a Casual Monocular Video</h3>
+              <p class="pub-compact__authors">
+                <strong>Yudong Jin<sup class="pub__author-mark" aria-label="equal contribution">*</sup></strong>,
+                <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
+                <a href="https://zqh0253.github.io/" target="_blank" rel="noopener noreferrer">Qihang Zhang</a>,
+                <a href="https://zehongs.github.io/" target="_blank" rel="noopener noreferrer">Zehong Shen</a>,
+                <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
+                <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
+                <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
+                <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>,
+                <a href="https://justimyhxu.github.io/" target="_blank" rel="noopener noreferrer">Yinghao Xu<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">SIGGRAPH Asia 2026</span>
+                <span class="pub-compact__links">
+                  <a href="https://4danyone.github.io/" target="_blank" rel="noopener noreferrer">Project</a>
+                  <a href="https://arxiv.org/abs/2608.20335" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a href="https://github.com/ant-research/4DAnyone" target="_blank" rel="noopener noreferrer">Code</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="DynOLAT video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_dynolat.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">DynOLAT: OLAT Video Prediction for Controllable Dynamic Full-Body Relighting</h3>
-                  <p class="pub-compact__authors">
-                    <a href="https://xiaotao1340.github.io/" target="_blank" rel="noopener noreferrer">Taoming Liu<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
-                    <a href="https://stland-admin.github.io/" target="_blank" rel="noopener noreferrer">Yinji ShenTu<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
-                    <a href="https://www.guangzhaohe.com/" target="_blank" rel="noopener noreferrer">Guangzhao He</a>,
-                    <strong>Yudong Jin</strong>,
-                    <span>Yukang Ye</span>,
-                    <a href="https://derizsy.github.io/" target="_blank" rel="noopener noreferrer">Siyu Zhang</a>,
-                    <span>Fan Jia</span>,
-                    <a href="http://www.cad.zju.edu.cn/home/huawei/" target="_blank" rel="noopener noreferrer">Wei Hua</a>,
-                    <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
-                    <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">ACM TOG 2026</span>
-                    <span class="pub-compact__links">
-                      <a href="https://zju3dv.github.io/DynOLAT/" target="_blank" rel="noopener noreferrer">Project</a>
-                      <a href="https://arxiv.org/abs/2611.11210" target="_blank" rel="noopener noreferrer">Paper</a>
-                      <a href="https://github.com/zju3dv/DynOLAT" target="_blank" rel="noopener noreferrer">Code</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="DynOLAT video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_dynolat.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">DynOLAT: OLAT Video Prediction for Controllable Dynamic Full-Body Relighting</h3>
+              <p class="pub-compact__authors">
+                <a href="https://xiaotao1340.github.io/" target="_blank" rel="noopener noreferrer">Taoming Liu<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
+                <a href="https://stland-admin.github.io/" target="_blank" rel="noopener noreferrer">Yinji ShenTu<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
+                <a href="https://www.guangzhaohe.com/" target="_blank" rel="noopener noreferrer">Guangzhao He</a>,
+                <strong>Yudong Jin</strong>,
+                <span>Yukang Ye</span>,
+                <a href="https://derizsy.github.io/" target="_blank" rel="noopener noreferrer">Siyu Zhang</a>,
+                <span>Fan Jia</span>,
+                <a href="http://www.cad.zju.edu.cn/home/huawei/" target="_blank" rel="noopener noreferrer">Wei Hua</a>,
+                <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
+                <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">ACM TOG 2026</span>
+                <span class="pub-compact__links">
+                  <a href="https://zju3dv.github.io/DynOLAT/" target="_blank" rel="noopener noreferrer">Project</a>
+                  <a href="https://arxiv.org/abs/2611.11210" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a href="https://github.com/zju3dv/DynOLAT" target="_blank" rel="noopener noreferrer">Code</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="RealMe video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_realme.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">RealMe: Immersive Volumetric Video from Minimal Captures</h3>
-                  <p class="pub-compact__authors">
-                    <a href="https://zicx.top/" target="_blank" rel="noopener noreferrer">Chenxu Zhou</a>,
-                    <a href="https://fishfishson.github.io/" target="_blank" rel="noopener noreferrer">Zhiyuan Yu<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>,
-                    <strong>Yudong Jin</strong>,
-                    <a href="https://stland-admin.github.io/" target="_blank" rel="noopener noreferrer">Yinji Shentu</a>,
-                    <a href="https://cn.linkedin.com/in/yu-zhang-4388aa336" target="_blank" rel="noopener noreferrer">Yu Zhang</a>,
-                    <a href="https://jiamingsun.me/" target="_blank" rel="noopener noreferrer">Jiaming Sun</a>,
-                    <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou</a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">SIGGRAPH Asia 2026</span>
-                    <span class="pub-compact__links">
-                      <a href="https://zju3dv.github.io/realme/" target="_blank" rel="noopener noreferrer">Project</a>
-                      <a href="https://arxiv.org/abs/2610.30023" target="_blank" rel="noopener noreferrer">Paper</a>
-                      <a href="https://github.com/zju3dv/RealMe" target="_blank" rel="noopener noreferrer">Code</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="RealMe video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_realme.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">RealMe: Immersive Volumetric Video from Minimal Captures</h3>
+              <p class="pub-compact__authors">
+                <a href="https://zicx.top/" target="_blank" rel="noopener noreferrer">Chenxu Zhou</a>,
+                <a href="https://fishfishson.github.io/" target="_blank" rel="noopener noreferrer">Zhiyuan Yu<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>,
+                <strong>Yudong Jin</strong>,
+                <a href="https://stland-admin.github.io/" target="_blank" rel="noopener noreferrer">Yinji Shentu</a>,
+                <a href="https://cn.linkedin.com/in/yu-zhang-4388aa336" target="_blank" rel="noopener noreferrer">Yu Zhang</a>,
+                <a href="https://jiamingsun.me/" target="_blank" rel="noopener noreferrer">Jiaming Sun</a>,
+                <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou</a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">SIGGRAPH Asia 2026</span>
+                <span class="pub-compact__links">
+                  <a href="https://zju3dv.github.io/realme/" target="_blank" rel="noopener noreferrer">Project</a>
+                  <a href="https://arxiv.org/abs/2610.30023" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a href="https://github.com/zju3dv/RealMe" target="_blank" rel="noopener noreferrer">Code</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="Track4D-Calib video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_track4d_calib.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">Track4D-Calib: Track-Driven Geometric Closure for 4D Camera-Array Calibration</h3>
-                  <p class="pub-compact__authors">
-                    <span>Dongli Tan</span>,
-                    <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie</a>,
-                    <span>Yunsheng Luo</span>,
-                    <a href="https://stland-admin.github.io/" target="_blank" rel="noopener noreferrer">Yinji ShenTu</a>,
-                    <strong>Yudong Jin</strong>,
-                    <a href="https://cn.linkedin.com/in/yu-zhang-4388aa336" target="_blank" rel="noopener noreferrer">Yu Zhang</a>,
-                    <a href="https://jiamingsun.me/" target="_blank" rel="noopener noreferrer">Jiaming Sun</a>,
-                    <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou</a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">SIGGRAPH Asia 2026</span>
-                    <span class="pub-compact__links">
-                      <a href="https://track4d-calib.github.io/Track4d-Calib/" target="_blank" rel="noopener noreferrer">Project</a>
-                      <a href="https://doi.org/10.1145/3829340.3842348" target="_blank" rel="noopener noreferrer">Paper</a>
-                      <a href="https://github.com/track4d-calib/Track4d-Calib" target="_blank" rel="noopener noreferrer">Code</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="Track4D-Calib video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_track4d_calib.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">Track4D-Calib: Track-Driven Geometric Closure for 4D Camera-Array Calibration</h3>
+              <p class="pub-compact__authors">
+                <span>Dongli Tan</span>,
+                <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie</a>,
+                <span>Yunsheng Luo</span>,
+                <a href="https://stland-admin.github.io/" target="_blank" rel="noopener noreferrer">Yinji ShenTu</a>,
+                <strong>Yudong Jin</strong>,
+                <a href="https://cn.linkedin.com/in/yu-zhang-4388aa336" target="_blank" rel="noopener noreferrer">Yu Zhang</a>,
+                <a href="https://jiamingsun.me/" target="_blank" rel="noopener noreferrer">Jiaming Sun</a>,
+                <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou</a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">SIGGRAPH Asia 2026</span>
+                <span class="pub-compact__links">
+                  <a href="https://track4d-calib.github.io/Track4d-Calib/" target="_blank" rel="noopener noreferrer">Project</a>
+                  <a href="https://doi.org/10.1145/3829340.3842348" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a href="https://github.com/track4d-calib/Track4d-Calib" target="_blank" rel="noopener noreferrer">Code</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="EnvGS++ video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_envgs_pp.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">EnvGS++: Modeling View-Dependency with Real-Time Environment Gaussians</h3>
-                  <p class="pub-compact__authors">
-                    <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
-                    <span>Jiaxin Li</span>,
-                    <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie</a>,
-                    <a href="https://github.com/Burningdust21" target="_blank" rel="noopener noreferrer">Xi Chen</a>,
-                    <span>Yiman Xie</span>,
-                    <strong>Yudong Jin</strong>,
-                    <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
-                    <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
-                    <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
-                    <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou</a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">IEEE TPAMI 2026</span>
-                    <span class="pub-compact__links">
-                      <a href="https://doi.org/10.1109/TPAMI.2026.3751695" target="_blank" rel="noopener noreferrer">Paper</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="EnvGS++ video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_envgs_pp.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">EnvGS++: Modeling View-Dependency with Real-Time Environment Gaussians</h3>
+              <p class="pub-compact__authors">
+                <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
+                <span>Jiaxin Li</span>,
+                <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie</a>,
+                <a href="https://github.com/Burningdust21" target="_blank" rel="noopener noreferrer">Xi Chen</a>,
+                <span>Yiman Xie</span>,
+                <strong>Yudong Jin</strong>,
+                <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
+                <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
+                <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
+                <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou</a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">IEEE TPAMI 2026</span>
+                <span class="pub-compact__links">
+                  <a href="https://doi.org/10.1109/TPAMI.2026.3751695" target="_blank" rel="noopener noreferrer">Paper</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="PointSplat video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_pointsplat.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">PointSplat: Compact Gaussian Splatting via Human-Centric Prediction</h3>
-                  <p class="pub-compact__authors">
-                    <a href="https://guoyujie.cn/" target="_blank" rel="noopener noreferrer">Yujie Guo</a>,
-                    <strong>Yudong Jin</strong>,
-                    <a href="https://lingtengqiu.github.io/" target="_blank" rel="noopener noreferrer">Lingteng Qiu</a>,
-                    <a href="https://zehongs.github.io/" target="_blank" rel="noopener noreferrer">Zehong Shen</a>,
-                    <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
-                    <span>Jing Zhang</span>,
-                    <span>Xianchao Shen</span>,
-                    <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
-                    <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
-                    <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">ECCV 2026</span>
-                    <span class="pub-compact__links">
-                      <a href="https://zju3dv.github.io/pointsplat/" target="_blank" rel="noopener noreferrer">Project</a>
-                      <a href="https://arxiv.org/abs/2606.32036" target="_blank" rel="noopener noreferrer">Paper</a>
-                      <a href="https://github.com/zju3dv/PointSplat" target="_blank" rel="noopener noreferrer">Code</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="PointSplat video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_pointsplat.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">PointSplat: Compact Gaussian Splatting via Human-Centric Prediction</h3>
+              <p class="pub-compact__authors">
+                <a href="https://guoyujie.cn/" target="_blank" rel="noopener noreferrer">Yujie Guo</a>,
+                <strong>Yudong Jin</strong>,
+                <a href="https://lingtengqiu.github.io/" target="_blank" rel="noopener noreferrer">Lingteng Qiu</a>,
+                <a href="https://zehongs.github.io/" target="_blank" rel="noopener noreferrer">Zehong Shen</a>,
+                <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
+                <span>Jing Zhang</span>,
+                <span>Xianchao Shen</span>,
+                <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
+                <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
+                <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">ECCV 2026</span>
+                <span class="pub-compact__links">
+                  <a href="https://zju3dv.github.io/pointsplat/" target="_blank" rel="noopener noreferrer">Project</a>
+                  <a href="https://arxiv.org/abs/2606.32036" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a href="https://github.com/zju3dv/PointSplat" target="_blank" rel="noopener noreferrer">Code</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="LingBot-VA 2.0 video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_lingbot_va_v2.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">Native Video-Action Pretraining for Generalizable Robot Control</h3>
-                  <p class="pub-compact__authors">
-                    <a href="https://zqh0253.github.io/" target="_blank" rel="noopener noreferrer">Qihang Zhang</a>,
-                    <a href="https://lilin-hitcrt.github.io/" target="_blank" rel="noopener noreferrer">Lin Li</a>,
-                    <span>Luyao Zhang</span>,
-                    <a href="https://yangs03.github.io/" target="_blank" rel="noopener noreferrer">Shuai Yang</a>,
-                    <a href="https://ymluo1214.github.io/" target="_blank" rel="noopener noreferrer">Yiming Luo</a>,
-                    &hellip;,
-                    <strong>Yudong Jin</strong>,
-                    &hellip;,
-                    <a href="https://xuenan.net/" target="_blank" rel="noopener noreferrer">Nan Xue</a>,
-                    <span>Xing Zhu</span>,
-                    <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
-                    <a href="https://justimyhxu.github.io/" target="_blank" rel="noopener noreferrer">Yinghao Xu<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">arXiv 2026</span>
-                    <span class="pub-compact__links">
-                      <a href="https://technology.robbyant.com/lingbot-va-v2" target="_blank" rel="noopener noreferrer">Project</a>
-                      <a href="https://arxiv.org/abs/2607.08639" target="_blank" rel="noopener noreferrer">Paper</a>
-                      <a href="https://github.com/Robbyant/lingbot-va" target="_blank" rel="noopener noreferrer">Code</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="LingBot-VA 2.0 video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_lingbot_va_v2.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">Native Video-Action Pretraining for Generalizable Robot Control</h3>
+              <p class="pub-compact__authors">
+                <a href="https://zqh0253.github.io/" target="_blank" rel="noopener noreferrer">Qihang Zhang</a>,
+                <a href="https://lilin-hitcrt.github.io/" target="_blank" rel="noopener noreferrer">Lin Li</a>,
+                <span>Luyao Zhang</span>,
+                <a href="https://yangs03.github.io/" target="_blank" rel="noopener noreferrer">Shuai Yang</a>,
+                <a href="https://ymluo1214.github.io/" target="_blank" rel="noopener noreferrer">Yiming Luo</a>,
+                &hellip;,
+                <strong>Yudong Jin</strong>,
+                &hellip;,
+                <a href="https://xuenan.net/" target="_blank" rel="noopener noreferrer">Nan Xue</a>,
+                <span>Xing Zhu</span>,
+                <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
+                <a href="https://justimyhxu.github.io/" target="_blank" rel="noopener noreferrer">Yinghao Xu<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">arXiv 2026</span>
+                <span class="pub-compact__links">
+                  <a href="https://technology.robbyant.com/lingbot-va-v2" target="_blank" rel="noopener noreferrer">Project</a>
+                  <a href="https://arxiv.org/abs/2607.08639" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a href="https://github.com/Robbyant/lingbot-va" target="_blank" rel="noopener noreferrer">Code</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="Scal3R video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_scal3r.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">Scal3R: Scalable Test-Time Training for Large-Scale 3D Reconstruction</h3>
-                  <p class="pub-compact__authors">
-                    <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie</a>,
-                    <a href="https://github.com/PeiPei233/" target="_blank" rel="noopener noreferrer">Peishan Yang</a>,
-                    <strong>Yudong Jin</strong>,
-                    <span>Yingfeng Cai</span>,
-                    <a href="https://yvanyin.xyz/" target="_blank" rel="noopener noreferrer">Wei Yin</a>,
-                    <span>Weiqiang Ren</span>,
-                    <span>Qian Zhang</span>,
-                    <span>Wei Hua</span>,
-                    <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
-                    <a href="https://github.com/xy-guo" target="_blank" rel="noopener noreferrer">Xiaoyang Guo<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>,
-                    <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">CVPR 2026 (<span class="badge__accent">Highlight</span>)</span>
-                    <span class="pub-compact__links">
-                      <a href="https://zju3dv.github.io/scal3r/" target="_blank" rel="noopener noreferrer">Project</a>
-                      <a href="https://arxiv.org/abs/2604.08542" target="_blank" rel="noopener noreferrer">Paper</a>
-                      <a href="https://github.com/zju3dv/Scal3R" target="_blank" rel="noopener noreferrer">Code</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="Scal3R video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_scal3r.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">Scal3R: Scalable Test-Time Training for Large-Scale 3D Reconstruction</h3>
+              <p class="pub-compact__authors">
+                <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie</a>,
+                <a href="https://github.com/PeiPei233/" target="_blank" rel="noopener noreferrer">Peishan Yang</a>,
+                <strong>Yudong Jin</strong>,
+                <span>Yingfeng Cai</span>,
+                <a href="https://yvanyin.xyz/" target="_blank" rel="noopener noreferrer">Wei Yin</a>,
+                <span>Weiqiang Ren</span>,
+                <span>Qian Zhang</span>,
+                <span>Wei Hua</span>,
+                <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
+                <a href="https://github.com/xy-guo" target="_blank" rel="noopener noreferrer">Xiaoyang Guo<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>,
+                <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">CVPR 2026 (<span class="badge__accent">Highlight</span>)</span>
+                <span class="pub-compact__links">
+                  <a href="https://zju3dv.github.io/scal3r/" target="_blank" rel="noopener noreferrer">Project</a>
+                  <a href="https://arxiv.org/abs/2604.08542" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a href="https://github.com/zju3dv/Scal3R" target="_blank" rel="noopener noreferrer">Code</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="Diffuman4D video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_diffuman4d.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">Diffuman4D: 4D Consistent Human View Synthesis from Sparse-View Videos with Spatio-Temporal Diffusion Models</h3>
-                  <p class="pub-compact__authors">
-                    <strong>Yudong Jin</strong>,
-                    <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
-                    <a href="https://xuanwangvc.github.io/" target="_blank" rel="noopener noreferrer">Xuan Wang</a>,
-                    <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie</a>,
-                    <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
-                    <a href="https://github.com/yangyifan18" target="_blank" rel="noopener noreferrer">Yifan Yang</a>,
-                    <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
-                    <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
-                    <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">ICCV 2025</span>
-                    <span class="pub-compact__links">
-                      <a href="https://diffuman4d.github.io/" target="_blank" rel="noopener noreferrer">Project</a>
-                      <a href="https://arxiv.org/abs/2507.13344" target="_blank" rel="noopener noreferrer">Paper</a>
-                      <a href="https://github.com/zju3dv/Diffuman4D" target="_blank" rel="noopener noreferrer">Code</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="Diffuman4D video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_diffuman4d.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">Diffuman4D: 4D Consistent Human View Synthesis from Sparse-View Videos with Spatio-Temporal Diffusion Models</h3>
+              <p class="pub-compact__authors">
+                <strong>Yudong Jin</strong>,
+                <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
+                <a href="https://xuanwangvc.github.io/" target="_blank" rel="noopener noreferrer">Xuan Wang</a>,
+                <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie</a>,
+                <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
+                <a href="https://github.com/yangyifan18" target="_blank" rel="noopener noreferrer">Yifan Yang</a>,
+                <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
+                <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
+                <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">ICCV 2025</span>
+                <span class="pub-compact__links">
+                  <a href="https://diffuman4d.github.io/" target="_blank" rel="noopener noreferrer">Project</a>
+                  <a href="https://arxiv.org/abs/2507.13344" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a href="https://github.com/zju3dv/Diffuman4D" target="_blank" rel="noopener noreferrer">Code</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-              <li class="pub-compact">
-                <video class="pub-compact__thumb" aria-label="EnvGS video preview" loop muted playsinline preload="none">
-                  <source src="assets/pub_envgs.mp4" type="video/mp4" />
-                </video>
-                <div class="pub-compact__body">
-                  <h3 class="pub-compact__title">EnvGS: Modeling View-Dependent Appearance with Environment Gaussian</h3>
-                  <p class="pub-compact__authors">
-                    <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
-                    <a href="https://github.com/Burningdust21" target="_blank" rel="noopener noreferrer">Xi Chen<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
-                    <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
-                    <span>Yiman Xie</span>,
-                    <strong>Yudong Jin</strong>,
-                    <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
-                    <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
-                    <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
-                    <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
-                  </p>
-                  <p class="pub-compact__meta">
-                    <span class="pub-compact__venue">CVPR 2025</span>
-                    <span class="pub-compact__links">
-                      <a href="https://zju3dv.github.io/envgs/" target="_blank" rel="noopener noreferrer">Project</a>
-                      <a href="https://arxiv.org/abs/2412.15215" target="_blank" rel="noopener noreferrer">Paper</a>
-                      <a href="https://github.com/zju3dv/EnvGS" target="_blank" rel="noopener noreferrer">Code</a>
-                    </span>
-                  </p>
-                </div>
-              </li>
+          <li class="pub-compact">
+            <video class="pub-compact__thumb" aria-label="EnvGS video preview" loop muted playsinline preload="none">
+              <source src="assets/pub_envgs.mp4" type="video/mp4" />
+            </video>
+            <div class="pub-compact__body">
+              <h3 class="pub-compact__title">EnvGS: Modeling View-Dependent Appearance with Environment Gaussian</h3>
+              <p class="pub-compact__authors">
+                <a href="https://xbillowy.github.io/" target="_blank" rel="noopener noreferrer">Tao Xie<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
+                <a href="https://github.com/Burningdust21" target="_blank" rel="noopener noreferrer">Xi Chen<sup class="pub__author-mark" aria-label="equal contribution">*</sup></a>,
+                <a href="https://zhenx.me/" target="_blank" rel="noopener noreferrer">Zhen Xu</a>,
+                <span>Yiman Xie</span>,
+                <strong>Yudong Jin</strong>,
+                <a href="https://shenyujun.github.io/" target="_blank" rel="noopener noreferrer">Yujun Shen</a>,
+                <a href="https://pengsida.net/" target="_blank" rel="noopener noreferrer">Sida Peng</a>,
+                <a href="http://www.cad.zju.edu.cn/home/bao/" target="_blank" rel="noopener noreferrer">Hujun Bao</a>,
+                <a href="https://xzhou.me/" target="_blank" rel="noopener noreferrer">Xiaowei Zhou<sup class="pub__author-mark" aria-label="corresponding author">&dagger;</sup></a>
+              </p>
+              <p class="pub-compact__meta">
+                <span class="pub-compact__venue">CVPR 2025</span>
+                <span class="pub-compact__links">
+                  <a href="https://zju3dv.github.io/envgs/" target="_blank" rel="noopener noreferrer">Project</a>
+                  <a href="https://arxiv.org/abs/2412.15215" target="_blank" rel="noopener noreferrer">Paper</a>
+                  <a href="https://github.com/zju3dv/EnvGS" target="_blank" rel="noopener noreferrer">Code</a>
+                </span>
+              </p>
+            </div>
+          </li>
 
-            </ol>
-          </div>
-        </div>
+        </ol>
       </section>
 
       <!-- ── Open-Source ─────────────────────────────────────── -->

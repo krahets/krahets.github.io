@@ -107,40 +107,60 @@
     }
   }
 
-  function initPubScroll() {
-    document.querySelectorAll('.pub-scroll-wrap').forEach((wrap) => {
-      const scroller = wrap.querySelector('.pub-scroll');
-      if (!scroller) return;
+  function initPubTabs() {
+    const tablist = document.querySelector('.pub-tabs[role="tablist"]');
+    if (!tablist) return;
 
-      function updateFades() {
-        const maxScroll = scroller.scrollHeight - scroller.clientHeight;
-        wrap.classList.toggle('has-fade-top', scroller.scrollTop > 2);
-        wrap.classList.toggle('has-fade-bottom', maxScroll - scroller.scrollTop > 2);
-      }
+    const tabs = Array.from(tablist.querySelectorAll('[role="tab"]'));
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls')));
 
-      updateFades();
-      scroller.addEventListener('scroll', updateFades, { passive: true });
-      window.addEventListener('resize', updateFades, { passive: true });
+    function syncVideos(activePanel) {
+      panels.forEach((panel) => {
+        if (!panel) return;
+        panel.querySelectorAll('video').forEach((video) => {
+          if (panel === activePanel) {
+            video.play().catch(() => {});
+          } else {
+            video.pause();
+          }
+        });
+      });
+    }
 
-      const videos = scroller.querySelectorAll('video');
-      if (typeof IntersectionObserver === 'function') {
-        const observer = new IntersectionObserver((entries) => {
-          entries.forEach((entry) => {
-            if (entry.isIntersecting) {
-              entry.target.play().catch(() => {});
-            } else {
-              entry.target.pause();
-            }
-          });
-        }, { root: scroller, rootMargin: '120px 0px' });
-        videos.forEach((video) => observer.observe(video));
-      } else {
-        videos.forEach((video) => video.play().catch(() => {}));
-      }
+    function selectTab(nextTab, moveFocus) {
+      let activePanel = null;
+      tabs.forEach((tab, index) => {
+        const selected = tab === nextTab;
+        const panel = panels[index];
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+        if (panel) panel.hidden = !selected;
+        if (selected) activePanel = panel;
+      });
+      syncVideos(activePanel);
+      if (moveFocus) nextTab.focus();
+    }
+
+    tabs.forEach((tab, index) => {
+      tab.addEventListener('click', () => {
+        if (tab.getAttribute('aria-selected') !== 'true') selectTab(tab, false);
+      });
+
+      tab.addEventListener('keydown', (event) => {
+        let nextIndex = null;
+        if (event.key === 'ArrowRight') nextIndex = (index + 1) % tabs.length;
+        else if (event.key === 'ArrowLeft') nextIndex = (index - 1 + tabs.length) % tabs.length;
+        else if (event.key === 'Home') nextIndex = 0;
+        else if (event.key === 'End') nextIndex = tabs.length - 1;
+        if (nextIndex !== null) {
+          event.preventDefault();
+          selectTab(tabs[nextIndex], true);
+        }
+      });
     });
   }
 
   initTheme();
-  initPubScroll();
+  initPubTabs();
   document.querySelectorAll('.gh-badge[data-repo]').forEach(loadGithubStars);
 })();

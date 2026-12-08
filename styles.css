@@ -52,9 +52,6 @@
   color-scheme: light;
 
   --bg:             oklch(98.5% 0    0);    /* neutral white */
-  --bg-fade-strong: oklch(98.5% 0 0 / 84%); /* scroll edge fade stops */
-  --bg-fade-soft:   oklch(98.5% 0 0 / 34%);
-  --bg-fade-clear:  oklch(98.5% 0 0 / 0%);
   --text-primary:   oklch(17%  0    0);    /* neutral near-black */
   --text-secondary: oklch(42%  0    0);    /* neutral medium gray */
   --text-muted:     oklch(52%  0    0);    /* neutral light gray */
@@ -67,6 +64,8 @@
   --border:         oklch(88%  0    0);    /* section rules and card outlines */
   --media-ring:     oklch(0% 0 0 / 10%);   /* hairline that frames media against the page */
   --media-placeholder: oklch(97% 0 0);    /* light gray while media loads */
+  --segment-bg:     oklch(93.5% 0 0);     /* segmented-control track */
+  --segment-active: oklch(100% 0 0);      /* selected segment */
 
   /* Type scale */
   --text-button: 0.8125rem; /* 13px */
@@ -85,24 +84,26 @@
   --interaction-duration: 0.04s;
 }
 
-[data-theme="dark"] {
-  color-scheme: dark;
+/* Screen only: print always uses the light palette above. */
+@media screen {
+  [data-theme="dark"] {
+    color-scheme: dark;
 
-  --bg:             #1e1e1e;
-  --bg-fade-strong: rgb(30 30 30 / 84%);
-  --bg-fade-soft:   rgb(30 30 30 / 34%);
-  --bg-fade-clear:  rgb(30 30 30 / 0%);
-  --text-primary:   oklch(96%  0     0);    /* near-white */
-  --text-secondary: oklch(80%  0     0);    /* medium gray */
-  --text-muted:     oklch(68%  0     0);    /* dimmer gray */
-  --accent:         #2997ff;            /* Apple dark blue — brighter on dark bg */
-  --accent-bg:      #123a66;            /* dark blue hover fill */
-  --accent-border:  #1a4a8a;            /* mid blue border */
-  --star-icon:      #d4b65e;
-  --highlight:      oklch(82% 0.035 12);
-  --border:         oklch(36%  0     0);    /* neutral separator */
-  --media-ring:     oklch(100% 0 0 / 14%);
-  --media-placeholder: oklch(24% 0 0);    /* dark gray while media loads */
+    --bg:             #1e1e1e;
+    --text-primary:   oklch(96%  0     0);    /* near-white */
+    --text-secondary: oklch(80%  0     0);    /* medium gray */
+    --text-muted:     oklch(68%  0     0);    /* dimmer gray */
+    --accent:         #2997ff;            /* Apple dark blue — brighter on dark bg */
+    --accent-bg:      #123a66;            /* dark blue hover fill */
+    --accent-border:  #1a4a8a;            /* mid blue border */
+    --star-icon:      #d4b65e;
+    --highlight:      oklch(82% 0.035 12);
+    --border:         oklch(36%  0     0);    /* neutral separator */
+    --media-ring:     oklch(100% 0 0 / 14%);
+    --media-placeholder: oklch(24% 0 0);    /* dark gray while media loads */
+    --segment-bg:     oklch(29% 0 0);
+    --segment-active: oklch(41% 0 0);
+  }
 }
 
 /* ─── Base ───────────────────────────────────────────────── */
@@ -133,8 +134,7 @@ a:hover { text-decoration: underline; }
 
 /* Keyboard-only focus ring; components below adjust its offset and shape. */
 a:focus-visible,
-button:focus-visible,
-.pub-scroll:focus-visible {
+button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -159,6 +159,60 @@ section { margin-bottom: var(--section-gap); }
   margin-bottom: 1.25rem;
   padding-bottom: 0.7rem;
   border-bottom: 1px solid var(--border);
+}
+
+/* Publications: the title shares its row with the Selected / All control. */
+.section-header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding-bottom: 0.7rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.section-header .section-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+/* Segmented control, as tall as the title's line box (1.75rem). The 1px nudge centers it
+   on the title's cap height; the matching negative margin keeps the header height unchanged. */
+.pub-tabs {
+  display: flex;
+  flex-shrink: 0;
+  margin: 1px 0 -1px;
+  padding: 0.125rem;
+  border-radius: 9999px;
+  background-color: var(--segment-bg);
+}
+
+.pub-tab {
+  position: relative;
+  min-width: 3rem;
+  padding: 0 0.75rem;
+  border: none;
+  border-radius: 9999px;
+  background-color: transparent;
+  font: inherit;
+  font-size: var(--text-button);
+  line-height: 1.5rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  -webkit-tap-highlight-color: transparent;
+  transition: background-color var(--interaction-duration) ease-out, color var(--interaction-duration) ease-out, box-shadow var(--interaction-duration) ease-out;
+}
+
+.pub-tab:hover { color: var(--text-primary); }
+
+.pub-tab[aria-selected="true"] {
+  background-color: var(--segment-active);
+  color: var(--text-primary);
+  box-shadow: 0 1px 2px oklch(0% 0 0 / 14%);
+  cursor: default;
 }
 
 /* ─── About ──────────────────────────────────────────────── */
@@ -285,11 +339,13 @@ section { margin-bottom: var(--section-gap); }
   border-radius: var(--radius);
 }
 
-[data-theme="dark"] .pub__thumb,
-[data-theme="dark"] .book__thumb,
-[data-theme="dark"] .pub-compact__thumb,
-[data-theme="dark"] .exp-item__icon {
-  filter: brightness(0.82);
+@media screen {
+  [data-theme="dark"] .pub__thumb,
+  [data-theme="dark"] .book__thumb,
+  [data-theme="dark"] .pub-compact__thumb,
+  [data-theme="dark"] .exp-item__icon {
+    filter: brightness(0.82);
+  }
 }
 
 /* ─── Selected Publications and Open-Source ──────────────── */
@@ -346,13 +402,15 @@ section { margin-bottom: var(--section-gap); }
 /* Quiet links keep the surrounding text color until hovered. */
 .pub__authors a,
 .pub-compact__authors a,
+.exp-item__mentor a,
 .award__desc a {
   color: inherit;
-  transition: color var(--interaction-duration) ease-out;
+  transition: color var(--interaction-duration) ease-out, text-decoration-color var(--interaction-duration) ease-out;
 }
 
 .pub__authors a:hover,
 .pub-compact__authors a:hover,
+.exp-item__mentor a:hover,
 .award__desc a:hover {
   color: var(--accent);
 }
@@ -435,78 +493,7 @@ section { margin-bottom: var(--section-gap); }
   color: #fff;
 }
 
-/* ─── All Publications (Apple-style faded scroll area) ───── */
-.pub-scroll-wrap {
-  position: relative;
-}
-
-/* Soft eased edge masks signal scrollable content above and below. */
-.pub-scroll-wrap::before,
-.pub-scroll-wrap::after {
-  content: '';
-  position: absolute;
-  left: -6px;
-  right: 8px;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0;
-  transition: opacity 0.2s ease-out;
-}
-
-.pub-scroll-wrap::before {
-  top: -4px;
-  height: 3.5rem;
-  background: linear-gradient(
-    to bottom,
-    var(--bg) 0%,
-    var(--bg-fade-strong) 32%,
-    var(--bg-fade-soft) 66%,
-    var(--bg-fade-clear) 100%
-  );
-}
-
-.pub-scroll-wrap::after {
-  bottom: 0;
-  height: 4.5rem;
-  background: linear-gradient(
-    to top,
-    var(--bg) 0%,
-    var(--bg-fade-strong) 30%,
-    var(--bg-fade-soft) 65%,
-    var(--bg-fade-clear) 100%
-  );
-}
-
-.pub-scroll-wrap.has-fade-top::before,
-.pub-scroll-wrap.has-fade-bottom::after {
-  opacity: 1;
-}
-
-.pub-scroll {
-  max-height: 36rem;
-  overflow-y: auto;
-  overscroll-behavior-y: auto;
-  -webkit-overflow-scrolling: touch;
-  /* Bleed keeps keyboard focus rings and thumbnail outlines unclipped by overflow. */
-  margin: -4px -14px 0 -6px;
-  padding: 4px 14px 16px 6px;
-  border-radius: var(--radius);
-  scrollbar-width: thin;
-  scrollbar-color: var(--border) transparent;
-}
-
-.pub-scroll::-webkit-scrollbar { width: 5px; }
-.pub-scroll::-webkit-scrollbar-track { background: transparent; }
-
-.pub-scroll::-webkit-scrollbar-thumb {
-  background-color: var(--border);
-  border-radius: 9999px;
-}
-
-.pub-scroll::-webkit-scrollbar-thumb:hover {
-  background-color: var(--text-muted);
-}
-
+/* ─── All Publications (compact chronological list) ──────── */
 .pub-compact-list {
   list-style: none;
   display: grid;
@@ -581,7 +568,7 @@ section { margin-bottom: var(--section-gap); }
 .exp-list {
   display: flex;
   flex-direction: column;
-  gap: 1.125rem;
+  gap: 1.5rem;
 }
 
 .exp-item {
@@ -601,6 +588,12 @@ section { margin-bottom: var(--section-gap); }
 
 .exp-item__body { min-width: 0; }
 
+/* The dates sit on the role line's baseline. */
+.exp-item__body,
+.exp-item__period {
+  align-self: baseline;
+}
+
 .exp-item__role {
   font-size: var(--text-base);
   line-height: 1.45;
@@ -617,7 +610,6 @@ section { margin-bottom: var(--section-gap); }
 .exp-item__period {
   font-size: var(--text-sm);
   line-height: 1.45;
-  padding-top: 0.125rem;
   color: var(--text-muted);
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
@@ -631,7 +623,7 @@ section { margin-bottom: var(--section-gap); }
   gap: 1.25rem;
 }
 
-.award + .award { margin-top: 0.875rem; }
+.award + .award { margin-top: 1rem; }
 
 .award__left { flex: 1; min-width: 0; }
 
@@ -649,13 +641,15 @@ section { margin-bottom: var(--section-gap); }
   margin-top: 0.125rem;
 }
 
-/* A hairline underline marks these otherwise plain-looking links. */
+/* A hairline underline marks the plain-looking links on secondary lines. */
+.exp-item__mentor a,
 .award__desc a {
   text-decoration: underline;
   text-decoration-color: var(--border);
   text-underline-offset: 3px;
 }
 
+.exp-item__mentor a:hover,
 .award__desc a:hover { text-decoration-color: currentColor; }
 
 .award__year {
@@ -679,6 +673,8 @@ section { margin-bottom: var(--section-gap); }
   justify-content: space-between;
   gap: 0.125rem 1.5rem;
 }
+
+.site-footer a { white-space: nowrap; }
 
 /* ─── Motion ─────────────────────────────────────────────── */
 .theme-switching *,
@@ -717,16 +713,7 @@ section { margin-bottom: var(--section-gap); }
   .pub__body, .book__body { margin-top: 0; }
 
   /* Compact rows: the thumbnail pairs with the title; authors and links use the full width. */
-  .pub-scroll {
-    max-height: min(68svh, 34rem);
-    margin: -4px -6px 0 -6px;
-    padding: 4px 6px 12px 6px;
-  }
-
-  .pub-scroll-wrap::before,
-  .pub-scroll-wrap::after {
-    right: -6px;
-  }
+  .pub-compact-list { gap: 1.75rem; }
 
   .pub-compact {
     display: grid;
@@ -750,11 +737,50 @@ section { margin-bottom: var(--section-gap); }
   .exp-item__icon { grid-row: span 2; }
   .exp-item__period {
     grid-column: 2;
-    padding-top: 0;
     margin-top: 0.125rem;
   }
 }
 
 @media (max-width: 360px) {
   .pub-compact { grid-template-columns: 5.5rem minmax(0, 1fr); }
+}
+
+/* ─── Touch targets ──────────────────────────────────────── */
+/* Touch input only: invisible hit areas of about 44px around small controls.
+   Mouse hover keeps tracking the visible shapes. */
+@media (pointer: coarse) {
+  .contact__link {
+    padding: 9px;
+    margin: -9px;
+  }
+
+  .theme-toggle,
+  .pill,
+  .pub-compact__links a {
+    position: relative;
+  }
+
+  .pub-tab::after,
+  .theme-toggle::after,
+  .pill::after,
+  .pub-compact__links a::after {
+    content: '';
+    position: absolute;
+  }
+
+  .pub-tab::after { inset: -0.625rem 0; }
+  .theme-toggle::after { inset: -7px; }
+  .pill::after { inset: -8px -3px; }
+  .pub-compact__links a::after { inset: -5px -7px -11px; }
+}
+
+/* ─── Print ──────────────────────────────────────────────── */
+@media print {
+  .theme-toggle,
+  .pub-tabs {
+    display: none;
+  }
+
+  .pub, .book, .pub-compact, .exp-item, .award { break-inside: avoid; }
+  .section-title, .section-header { break-after: avoid; }
 }
