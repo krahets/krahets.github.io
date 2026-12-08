@@ -14,6 +14,10 @@ assets/
   profile_light.jpg / profile_dark.jpg   # Avatar (theme-aware)
   favicon.png                            # Circular favicon (128×128)
   pub_4danyone.mp4                       # Publication preview video
+  pub_dynolat.mp4                        # Publication preview video
+  pub_realme.mp4                         # Publication preview video
+  pub_track4d_calib.mp4                  # Publication preview video
+  pub_envgs_pp.mp4                       # Publication preview video
   pub_lingbot_va_v2.mp4                  # Publication preview video
   pub_pointsplat.mp4                     # Publication preview video
   pub_scal3r.mp4                         # Publication preview video
@@ -33,15 +37,19 @@ assets/
 - `--accent-bg`, `--accent-border` — theme-toggle hover fill and border; the border token also separates Code from its star count
 - `--button-hover-bg` — filled button hover color, matching Apple homepage secondary buttons
 - `--star-icon` — GitHub star icon color
-- `--border` — dividers
+- `--highlight` — muted rose for `.badge__accent` (e.g. `Highlight`)
+- `--border` — section rules, card outlines
+- `--media-ring` — translucent inset hairline (`outline` with `-1px` offset) on `.pub__thumb`, `.book__thumb` and `.pub-compact__thumb`, so white-background media such as `pub_pointsplat.mp4` and `pub_scal3r.mp4` stays framed in both themes; `--media-placeholder` — fill while media loads
 
-**Type scale** — Lato (locally hosted, 400/700 only). Sizes: `--text-button` (13px), `--text-sm` (14px), `--text-base` (16px), `--text-lg` (20px), and fluid `--text-name` (24–32px). No 500/600 weights — use 400 or 700.
+**Type scale** — Lato (locally hosted, 400/700 only). Sizes: `--text-button` (13px), `--text-sm` (14px), `--text-base` (16px), `--text-lg` (20px), and fluid `--text-name` (24–32px). No 500/600 weights — use 400 or 700. Body copy keeps `line-height: 1.7`; titles and metadata set their own tighter values (1.4–1.6). Titles use `text-wrap: balance`; bio, authors and award names use `text-wrap: pretty`.
 
 **Chinese name** — 靳宇栋 uses `LXGW WenKai TC` (locally hosted, 400 only; subset contains exactly 靳宇栋).
 
-**Spacing** — `--max-width: 760px`, fluid padding with `clamp()`.
+**Spacing** — `--max-width: 760px`, fluid padding with `clamp()`. Sections are separated by `--section-gap`; About adds a little extra below itself and the footer a little above.
 
-**Interaction timing** — All button, star segment, theme-toggle, and contact-link hover transitions share `--interaction-duration: 0.04s` with `ease-out` in both directions. Theme changes remain instantaneous, and reduced-motion preferences still override transitions.
+**Links and focus** — Body links are accent blue and underline on hover. Author and award-detail links inherit the text color and turn accent on hover; award-detail links also carry a hairline underline. `a:focus-visible` and `button:focus-visible` share one 2px accent outline (keyboard only); components only adjust its offset.
+
+**Interaction timing** — All button, star segment, theme-toggle, contact-link, and author-link hover transitions share `--interaction-duration: 0.04s` with `ease-out` in both directions. Theme changes remain instantaneous, and reduced-motion preferences still override transitions.
 
 ## Local Fonts
 
@@ -67,18 +75,29 @@ All fonts are served from `assets/fonts/` using `@font-face` rules in `styles.cs
 - A small inline bootstrap before the stylesheet resolves the initial theme. Only `light`/`dark` preferences are valid; missing, invalid or inaccessible storage falls back to the system preference.
 - Deferred `script.js` initializes theme behavior and star counts inside a private scope. Theme icons are static SVGs in HTML; CSS chooses the visible icon and JS updates `aria-pressed` and the avatar.
 - Follow system theme changes until the user explicitly toggles. A manual choice remains effective for the session even if storage writes fail.
-- Dark theme images dimmed with `filter: brightness(0.82)` on `.pub__thumb`, `.book__thumb`, `.exp-card__icon`
+- Dark theme images dimmed with `filter: brightness(0.82)` on `.pub__thumb`, `.book__thumb`, `.pub-compact__thumb`, `.exp-card__icon`
+- `color-scheme` follows `data-theme`, so native scrollbars and controls match the page.
 
 ## Sections & Classes
 
-| Section      | Key classes                                                                                            |
-| ------------ | ------------------------------------------------------------------------------------------------------ |
-| About        | `.about`, `.about__photo`, `.about__bio`                                                               |
-| Publications | `.pub`, `.pub__thumb` (video, 240px, 16:9), `.badge`, `.badge__accent`, `.pub__authors`, `.pub__title` |
-| Open-Source  | `.book`, `.book__thumb` (img, 240px, 16:9), `.badge`, `.book__title`, `.book__desc`                    |
-| Experience   | `.exp-grid` (2-col), `.exp-card`, `.exp-card__icon` (44×44px), `.exp-card__role/mentor/period`         |
-| Awards       | `.award`, `.award__left`, `.award__name`, `.award__desc`, `.award__year`                               |
-| Footer       | `.site-footer` (flex, copyright left / source code right)                                              |
+| Section               | Key classes                                                                                            |
+| --------------------- | ------------------------------------------------------------------------------------------------------ |
+| About                 | `.about`, `.about__photo`, `.about__bio`                                                               |
+| Selected Publications | `.pub`, `.pub__thumb` (video, 240px, 16:9), `.badge`, `.badge__accent`, `.pub__authors`, `.pub__title` |
+| All Publications      | `.pub-compact-list`, `.pub-compact`, `.pub-compact__thumb` (video, 136px, 16:9), `.pub-compact__title`, `.pub-compact__authors`, `.pub-compact__venue`, `.pub-compact__links` |
+| Open-Source           | `.book`, `.book__thumb` (img, 240px, 16:9), `.badge`, `.book__title`, `.book__desc`                    |
+| Experience            | `.exp-grid` (2-col), `.exp-card`, `.exp-card__icon` (44×44px), `.exp-card__role/mentor/period`         |
+| Awards                | `.award`, `.award__left`, `.award__name`, `.award__desc`, `.award__year`                               |
+| Footer                | `.site-footer` (flex, copyright left / source code right)                                              |
+
+## All Publications Rows
+
+The archive stays compact and scannable while matching the site's body type scale:
+
+- Each `.pub-compact` row has a 136px (`8.5rem`) 16:9 thumbnail (`76.5px` tall) flush with the left edge beside four stacked blocks: title (`h3`, `16px` `--text-base`), full author list (`14px` `--text-sm`, up to 2 lines on desktop, with `white-space: nowrap` on author links/strong so names never split mid-name), venue with year (`14px` `--text-sm`, muted), and left-aligned plain text links (`14px` `--text-sm`, `--accent`, no pills or star badges).
+- Rows are listed chronologically (newest first) in a single flat `<ol class="pub-compact-list">`, separated by whitespace only (no year column or horizontal dividers).
+- Normal papers (up to ~11 authors) display their full author list inline. Extra-long author lists (such as the 29-author LingBot-VA 2.0) omit middle co-authors with `…` around `Yudong Jin` to fit cleanly in 2 lines on desktop.
+- At `<= 560px` thumbnails shrink to 88px (`5.5rem`), keeping full author visibility without horizontal overflow.
 
 ## Badges
 
@@ -117,6 +136,7 @@ Each repository link is one `.pill.badge-link` button containing `Code`, a short
 ## Maintenance Checklist
 
 - Add publications by copying an existing `<article class="pub">`, updating title/authors/links, using a local `assets/pub_<name>.mp4`, and setting `data-repo="owner/repo"` on the star badge when a GitHub repo exists.
+- Every paper also gets a `<li class="pub-compact">` row in All Publications (newest first), with the same preview video and full author list (abbreviate middle co-authors with `…` only for extra-long author lists so they fit cleanly in two lines on desktop).
 - Add open-source items by copying an existing `<article class="book">`, using a local `assets/book_<name>.jpg`, and setting the star badge `data-repo`.
 - Keep all external links that open new tabs on `target="_blank" rel="noopener noreferrer"`.
 - Use only loaded font weights: 400 or 700 for Lato; 400 for `LXGW WenKai TC`.
@@ -131,10 +151,10 @@ Each repository link is one `.pill.badge-link` button containing `Code`, a short
 - **Email**: krahetx@gmail.com
 - **GitHub**: krahets | **X**: krahets
 - **Research**: Spatial intelligence, lifting video models into 3D space to perceive the physical world
-- **Publications currently shown**:
+- **Selected Publications**:
   - `4DAnyone` — SIGGRAPH Asia 2026, local preview video `assets/pub_4danyone.mp4`
   - `LingBot-VA 2.0` — arXiv 2026, local preview video `assets/pub_lingbot_va_v2.mp4`
-  - `PointSplat` — ECCV 2026, local preview video `assets/pub_pointsplat.mp4`
   - `Scal3R` — CVPR 2026 (`Highlight` accented inline), local preview video `assets/pub_scal3r.mp4`
   - `Diffuman4D` — ICCV 2025, local preview video `assets/pub_diffuman4d.mp4`
-  - `EnvGS` — CVPR 2025, local preview video `assets/pub_envgs.mp4`
+- **All Publications** (flat chronological list with left preview videos; synced with Google Scholar excluding the 2021 UAV paper):
+  - `4DAnyone` (SIGGRAPH Asia 2026), `DynOLAT` (ACM TOG 2026), `RealMe` (SIGGRAPH Asia 2026), `Track4D-Calib` (SIGGRAPH Asia 2026), `EnvGS++` (IEEE TPAMI 2026), `PointSplat` (ECCV 2026), `LingBot-VA 2.0` (arXiv 2026), `Scal3R` (CVPR 2026 Highlight), `Diffuman4D` (ICCV 2025), `EnvGS` (CVPR 2025)
